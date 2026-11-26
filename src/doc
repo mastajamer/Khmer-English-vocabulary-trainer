@@ -1,0 +1,60 @@
+Khmer-English Vocabulary Trainer: Implementation Order
+Each step ends with something you can run. Don't start the next one until the current one works.
+1. Word bank (Core)
+Logic: just data. 10 words first, grow to 40+ at step 5.
+Done when: it compiles.
+2. makeOptions(correctIndex) (Core)
+Logic: array of 4, random slot for the right answer, fill the rest with random Khmer words, re-roll if already in the array.
+Done when: a throwaway main prints a question 20 times with no duplicates and the right answer moving around.
+3. Read the player's choice (Core)
+Logic:
+• readInt(min, max): loop until the player types a valid number in range.
+• Compare their pick to the slot holding the correct answer.
+Done when: you can answer one question and it says correct or wrong.
+4. Question loop and score (Core finished)
+Logic:
+• for loop of N questions, each picks a random word index.
+• Count correct and answered.
+• At the end: score, and 100.0 * correct / answered (use a double, not int division).
+Done when: you can play 5 questions and see "3/5 = 60%".
+5. Grow the bank and add categories (Core + Good)
+Logic:
+• Add words to 40+ across three categories (at least 4 per category).
+• poolFor(category) returns the indexes of matching words (count first, then fill an int[]).
+• Ask the player for a category (or "all") and N before starting. pickWord now picks from the pool.
+Done when: choosing "food" only ever asks food words.
+6. Hearts (Good)
+Logic:
+• lives = 3. On a wrong answer lives--.
+• Loop condition becomes q < n && lives > 0.
+• Percentage divides by answered, not N, since the game can end early.
+Done when: three wrong answers ends the game.
+7. Streak bonus (Good)
+Logic:
+• Correct: streak++, score += 10 + 2 * Math.min(streak, 5).
+• Wrong: streak = 0.
+Done when: consecutive correct answers visibly give more points.
+8. Typed mode (Good)
+Logic:
+• Ask the same question but read a line.
+• Correct if input.trim().equalsIgnoreCase(answer).
+• On a wrong answer, print the expected spelling.
+• Add a mode choice to setup. The scoring, hearts and streak code stays the same.
+Done when: "  SOUSDEY " counts as correct.
+9. wrongCount and weighted picking (Bonus)
+Logic:
+• Wrong answer: wrongCount[i]++.
+• In pickWord, weight each word 1 + 2 * wrongCount[i], then do a weighted random roll over the pool.
+• Skip the word just asked so it doesn't repeat back to back.
+Done when: deliberately missing one word makes it appear more often.
+10. Revise list (Bonus)
+Logic: copy the pool's indexes, sort by wrongCount descending, print the top 5 with wrongCount > 0.
+11. Leaderboard (Bonus)
+Logic:
+• names[] and scores[], size 10.
+• After each game, add the entry, then sort descending, swapping both arrays together.
+• Print it after each session.
+Files
+Don't split anything until step 4 works. Put everything in one Main.java with static methods. When it gets crowded, move the word data into WordBank.java and leave the rest. That's all the structure you need.
+Next move
+Start with steps 1 and 2, and paste makeOptions once you have it so it can be checked.
