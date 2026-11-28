@@ -1,6 +1,6 @@
 public class Questions {
 
-    public static String[] makeOptions(int correctIndex) {
+    public static String[] makeOptions(int correctIndex, int[] pool) {
         String[] options = new String[4];
 
         int slot = (int) (Math.random() * 4);
@@ -13,7 +13,7 @@ public class Questions {
             String leftOptions;
 
             do {
-                int r = (int) (Math.random() * WordBank.words.length);
+                int r = (int) (Math.random() * pool.length);
                 leftOptions = WordBank.words[r][1];
             } while (alreadyIn(options, leftOptions));
               options[i] = leftOptions;
@@ -29,4 +29,33 @@ public class Questions {
         }
         return false;
     }
+
+
+
+public static int pickWord(int[] pool, int last) {
+    int i;
+
+    do {
+        int total = 0;
+
+        for (int j = 0; j < pool.length; j++) {
+            total += 1 + 2 * (WordBank.wrongCount[pool[j]]);
+        }
+
+        int roll = (int) (Math.random() * total);
+        i = pool[0];
+
+        for (int j = 0; j < pool.length; j++) {
+            roll -= 1 + 2 * WordBank.wrongCount[pool[j]];
+            if (roll < 0) {
+                i = pool[j];
+                break;
+            }
+        }
+
+    } while (i == last);
+
+    return i;
+
+}
 }
