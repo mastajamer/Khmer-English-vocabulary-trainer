@@ -16,9 +16,10 @@ public class Console {
                     return n;
                 }
             } catch (NumberFormatException e){
-                System.out.println("Please enter valid integers, no string is accepted");
+                System.out.print("Please enter valid integers, no string is accepted");
+                continue;
             }
-            System.out.println("Enter a number from " + min + " to " + max + ": ");
+            System.out.print("Enter a number from " + min + " to " + max + ": ");
         }
     }
 }

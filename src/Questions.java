@@ -14,7 +14,7 @@ public class Questions {
 
             do {
                 int r = (int) (Math.random() * pool.length);
-                leftOptions = WordBank.words[r][1];
+                leftOptions = WordBank.words[pool[r]][1];
             } while (alreadyIn(options, leftOptions));
               options[i] = leftOptions;
         }

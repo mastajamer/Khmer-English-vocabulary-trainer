@@ -19,7 +19,7 @@ public class Game {
             pool = WordBank.poolFor(WordBank.categories[cat - 2]);
         }
 
-        System.out.print("How many questions?");
+        System.out.print("How many questions? (1-20): ");
 
         int n = Console.readInt(1, 20);
 
@@ -54,30 +54,28 @@ public class Game {
                 right = askTyped(i);
             }
 
-
             if (right) {
                 correct++;
                 streak++;
-
-            }
-
-            if (WordBank.wrongCount[i] > 0) {
-                    WordBank.wrongCount[i]--;
+                if (streak > bestStreak) {
+                    bestStreak = streak;
                 }
 
-            if (streak > bestStreak) {
-                bestStreak = streak;
+                int points = 10 + 2 * Math.min(streak, 5);
+                score += points;
+
+                System.out.println("+" + points + " points (streak: " + streak + ")");
+
+                if (WordBank.wrongCount[i] > 0) {
+                        WordBank.wrongCount[i]--;
+                    }
+
             } else {
                 lives--;
                 streak = 0;
                 WordBank.wrongCount[i]++;
             }
 
-
-            int points = 10 + 2 * Math.min(streak, 5);
-            score += points;
-
-            System.out.println("+" + " points (streak: " + streak + ")");
         }
         if (lives == 0) {
             System.out.println("\nGame over ! you ran out of lives.");
@@ -88,6 +86,7 @@ public class Game {
         System.out.println("\nScore: " + score + " points");
         System.out.println("Correct:" + correct + "/" + answered);
         System.out.printf("Percentage: %.0f%%%n", percent);
+        System.out.println("Best streak: " + bestStreak);
 
         showMistakes(pool);
 
@@ -149,6 +148,11 @@ public class Game {
             sortedPool[bigger] = old;
         }
 
+        if (WordBank.wrongCount[sortedPool[0]] == 0){
+            System.out.println("\nPkae haaa kon jav khang na nung?");
+            return;
+        }
+
         System.out.println("\nRevise these words:");
 
         int display = 0;
@@ -160,8 +164,6 @@ public class Game {
             }
 
         }
-        if (display == 0){
-            System.out.println("Pkae haa kon jav khang na nung?");
-        }
+
     }
 }
