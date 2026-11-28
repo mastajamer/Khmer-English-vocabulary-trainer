@@ -20,13 +20,15 @@ public class Game {
         }
 
         System.out.print("How many questions?");
+
+        int n = Console.readInt(1, 20);
+
         System.out.println("Mode:");
         System.out.println("1) Multiple choice");
         System.out.println("2) Type the answer");
 
         int mode = Console.readInt(1, 2);
 
-        int n = Console.readInt(1, 20);
 
         int correct = 0;
         int answered = 0;
