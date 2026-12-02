@@ -10,7 +10,7 @@ The game will no longer add additional 2 points (20 points max) meaning if the u
 If the answer is wrong the streak return to 0 and the user lose 1 lives and the word that is wrong will appear on the questions asked again but not right after the question is answered wrong.
 Moreover, if the user keep answer any specific questions wrong the game will record it and will keep showing it until the user answer it right then it will decrease the chance of that specific questions being asked. 
 Alongside from that the wrong answer is being recorded to show user later on what they missed and how many time did they get it wrong.
-After the game end the user will see the point they get and the program will ask them to fill out their name to be added to the leaderboard (to save in hard-disk, no API usage) meaning it is save on the user's computer only it will not appear on another person computer.
+After the game end the user will see the point they get and the program will ask them to fill out their name to be added to the leaderboard (to save in hard-disk, no API usage) meaning it is save on the user's computer only, it will not appear on another person computer.
 
 **there is still something i want to clarify for the leaderboard part if any user get the same score then the leaderboard will choose the first person who got that score.
 We will work on this and looking to add more features if possible.**
