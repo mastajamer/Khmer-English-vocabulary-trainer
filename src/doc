@@ -58,3 +58,6 @@ Files
 Don't split anything until step 4 works. Put everything in one Main.java with static methods. When it gets crowded, move the word data into WordBank.java and leave the rest. That's all the structure you need.
 Next move
 Start with steps 1 and 2, and paste makeOptions once you have it so it can be checked.
+
+Run 1: no file -> load() skips it -> you play -> save() creates leaderboard.txt
+Run 2: file exists -> load() reads it -> your old scores are on the board

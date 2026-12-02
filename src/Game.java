@@ -1,5 +1,5 @@
 public class Game {
-    public static int playGame() {
+        public static int playGame() {
 
         System.out.println("Choose a category:");
         System.out.println("1) All");
